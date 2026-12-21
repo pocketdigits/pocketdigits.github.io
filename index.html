@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pocketdigits</title>
+<meta name="claude:search" content="Persönliche Übersichtsseite von pocketdigits mit kleinen Anwendungen und Plugins zum Ausprobieren und Herunterladen. Ein gelbes Poster mit einer gezeichneten Hosentasche, aus der kleine App-Karten ragen, darunter eine Liste der Projekte mit Links. Eine Linkseite für die Instagram-Bio, ähnlich wie Linktree.">
+<meta name="description" content="Kleine Anwendungen und Plugins von pocketdigits – zum Ausprobieren und Herunterladen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1b1708);--ink:light-dark(#16140f,#fff3c4);--soft:light-dark(#3d3826,#d9cc9a);--panel:light-dark(#fffaf0,#2a2410);--line:light-dark(#16140f,#fff3c4);--acc:#2b59ff;--denim:#2f4f8f;--denim2:#3e66b3;--stitch:#ffb43a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:Archivo,system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,7vw,52px);letter-spacing:-.02em}
+h2{font-size:clamp(26px,4vw,34px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;min-height:min(78vh,640px)}
+.hero p{font-size:clamp(17px,2vw,20px);max-width:34ch;color:var(--soft);margin:16px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+a.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+a.btn.main{background:var(--ink);color:var(--bg)}
+a.btn:hover{transform:translateY(-2px)}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+a.btn svg{width:20px;height:20px}
+.art svg{width:100%;height:auto;display:block;max-height:70vh}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px;margin-top:24px}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px;box-shadow:6px 6px 0 var(--line)}
+.card h3{font:800 20px/1.2 Archivo,system-ui,sans-serif;margin:0}
+.card p{margin:0;color:var(--soft)}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--acc);color:#fff}
+.links{display:flex;flex-wrap:wrap;gap:14px;margin-top:auto;padding-top:8px}
+.links a{color:var(--ink);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.empty{margin-top:24px;border:2px dashed var(--line);border-radius:18px;padding:28px;max-width:640px}
+.empty p{margin:6px 0 0;color:var(--soft)}
+footer{border-top:2px solid var(--line);font-size:14px;color:var(--soft)}
+footer a{color:var(--ink)}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.art{order:-1;max-width:420px}}
+@media(prefers-reduced-motion:no-preference){a.btn{transition:transform .15s}.peek{animation:peek 4s ease-in-out infinite}.peek.b{animation-delay:.6s}.peek.c{animation-delay:1.2s}@keyframes peek{50%{transform:translateY(-8px)}}}
+</style>
+</head>
+<body>
+<main>
+<section class="band"><div class="wrap hero">
+  <div>
+    <h1>pocketdigits</h1>
+    <p>Kleine Anwendungen und Plugins, die in jede Tasche passen. Hier findest du alles zum Ausprobieren und Herunterladen.</p>
+    <div class="btns" id="btns">
+      <a class="btn main" href="#projekte">Zu den Projekten</a>
+      <a class="btn" href="https://github.com/pocketdigits">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.4 4.1 18.4 4.4 18.4 4.4c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 520 480">
+      <ellipse cx="270" cy="452" rx="190" ry="16" fill="#000" opacity=".14"/>
+      <!-- jeans fabric -->
+      <rect x="40" y="40" width="460" height="400" rx="26" fill="var(--denim)"/>
+      <rect x="40" y="40" width="460" height="400" rx="26" fill="url(#weave)" opacity=".25"/>
+      <!-- cards peeking out -->
+      <g class="peek">
+        <rect x="128" y="62" width="118" height="168" rx="16" fill="#fffaf0" stroke="#16140f" stroke-width="4" transform="rotate(-12 187 146)"/>
+        <g transform="rotate(-12 187 146)">
+          <rect x="146" y="82" width="82" height="52" rx="8" fill="#2b59ff"/>
+          <path d="M160 120l16-20 14 14 10-10 16 16z" fill="#ffd23f"/>
+          <rect x="146" y="146" width="64" height="9" rx="4" fill="#16140f"/>
+          <rect x="146" y="164" width="48" height="9" rx="4" fill="#16140f" opacity=".35"/>
+        </g>
+      </g>
+      <g class="peek b">
+        <rect x="222" y="34" width="118" height="168" rx="16" fill="#16140f" stroke="#16140f" stroke-width="4"/>
+        <text x="281" y="112" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="46" fill="#ffd23f">01</text>
+        <rect x="244" y="136" width="74" height="9" rx="4" fill="#fffaf0"/>
+        <rect x="244" y="154" width="52" height="9" rx="4" fill="#fffaf0" opacity=".4"/>
+      </g>
+      <g class="peek c">
+        <g transform="rotate(10 377 150)">
+          <rect x="318" y="66" width="118" height="168" rx="16" fill="#ff6b4a" stroke="#16140f" stroke-width="4"/>
+          <!-- plug -->
+          <rect x="356" y="104" width="42" height="40" rx="8" fill="#fffaf0" stroke="#16140f" stroke-width="4"/>
+          <rect x="364" y="86" width="7" height="20" rx="3" fill="#16140f"/>
+          <rect x="383" y="86" width="7" height="20" rx="3" fill="#16140f"/>
+          <path d="M377 144v26q0 14 14 14h14" fill="none" stroke="#16140f" stroke-width="5" stroke-linecap="round"/>
+        </g>
+      </g>
+      <!-- pocket -->
+      <path d="M92 190h356l-14 170q-2 22-24 30l-118 44q-22 8-44 0l-118-44q-22-8-24-30z" fill="var(--denim2)" stroke="#16140f" stroke-width="4"/>
+      <path d="M92 190h356l-4 46H96z" fill="#000" opacity=".12"/>
+      <path d="M112 206h316l-12 152q-2 16-18 22l-112 42q-16 6-32 0l-112-42q-16-6-18-22z" fill="none" stroke="var(--stitch)" stroke-width="3" stroke-dasharray="9 7"/>
+      <path d="M180 300q90 40 180 0" fill="none" stroke="var(--stitch)" stroke-width="3" stroke-dasharray="9 7"/>
+      <path d="M180 330q90 40 180 0" fill="none" stroke="var(--stitch)" stroke-width="3" stroke-dasharray="9 7"/>
+      <path d="M100 196l336 0" stroke="#fff" stroke-width="3" opacity=".35"/>
+      <!-- rivets -->
+      <circle cx="102" cy="200" r="9" fill="#c98a2b" stroke="#16140f" stroke-width="3"/>
+      <circle cx="438" cy="200" r="9" fill="#c98a2b" stroke="#16140f" stroke-width="3"/>
+      <defs>
+        <pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+          <rect width="4" height="8" fill="#fff"/>
+        </pattern>
+      </defs>
+    </svg>
+  </div>
+</div></section>
+
+<section class="band" id="projekte"><div class="wrap">
+  <h2>Projekte</h2>
+  <div id="list"></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  Gemacht von pocketdigits · Quellcode auf <a href="https://github.com/pocketdigits">GitHub</a>
+</div></footer>
+
+<script>
+{
+  // Instagram-Name ohne @ eintragen, dann erscheint ein Button
+  const instagram = "";
+
+  // Neue Projekte hier eintragen
+  const projects = [
+    // { name: "Wetter-Widget", text: "Zeigt das Wetter für deine Stadt.", art: "Web-App",
+    //   app: "https://pocketdigits.github.io/wetter-widget/", code: "https://github.com/pocketdigits/wetter-widget" },
+  ];
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const list = document.getElementById("list");
+
+  if (projects.length) {
+    list.innerHTML = projects.map(p => `
+      <article class="card">
+        ${p.art ? `<span class="tag">${esc(p.art)}</span>` : ""}
+        <h3>${esc(p.name)}</h3>
+        <p>${esc(p.text || "")}</p>
+        <div class="links">
+          ${p.app ? `<a href="${esc(p.app)}">Öffnen →</a>` : ""}
+          ${p.download ? `<a href="${esc(p.download)}">Herunterladen</a>` : ""}
+          ${p.code ? `<a href="${esc(p.code)}">Quellcode</a>` : ""}
+        </div>
+      </article>`).join("");
+  } else {
+    list.outerHTML = `<div class="empty"><strong>Die ersten Projekte sind unterwegs.</strong>
+      <p>Schau bald wieder vorbei${instagram ? " oder folge mir auf Instagram" : ""}.</p></div>`;
+  }
+
+  if (instagram) {
+    const a = document.createElement("a");
+    a.className = "btn";
+    a.href = "https://www.instagram.com/" + encodeURIComponent(instagram) + "/";
+    a.textContent = "Instagram";
+    document.getElementById("btns").appendChild(a);
+  }
+}
+</script>
+</body>
+</html>
